@@ -1,0 +1,48 @@
+/* Versi 2: panggung malam. Gelap, satu sorot hijau, karya berjajar di bawah lampu. */
+@font-face { font-family: Bodoni; src: url(font/bodoni-normal.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Bodoni; font-style: italic; src: url(font/bodoni-italic.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Albert; src: url(font/albert.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --judul: Bodoni; --isi: Albert; --tebal-judul: 500;
+  --latar: #07110c; --permukaan: #101f17; --kolom: #0d1a13;
+  --teks: #eef4ea; --redup: #a9bbae; --garis: #21362a; --garis-kuat: #3b5646;
+  --aksen-teks: #5fe08e; --utama: #35d071; --utama-kuat: #6fec9c; --utama-teks: #04150b; --fokus: #5fe08e;
+  --kapsul-aktif: #35d071; --kapsul-aktif-teks: #04150b; --kapsul-sorot: #14291d;
+  --lencana: #f4e7c3; --lencana-teks: #1f1a0a; --tanda: #35d071;
+  --putar: #35d071; --putar-teks: #04150b;
+  --kaki: #0d2b1b; --kaki-teks: #eef4ea; --kaki-aksen: #5fe08e; --kaki-aksen-teks: #04150b;
+  --sudut: 12px; --sudut-avatar: 12px; --bayang: 0 24px 44px -14px rgb(53 208 113 / .26);
+}
+h3 { font-weight: 600; letter-spacing: 0; }
+.kartu { padding: 10px 10px 18px; border: 1px solid var(--garis); border-radius: 20px; background: var(--permukaan); transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s; }
+.kartu:hover { transform: translateY(-6px); border-color: #35d071; }
+.kartu:hover .kartu-gambar { transform: none; box-shadow: none; }
+.kartu-isi { padding: 16px 10px 0; }
+.kartu h3 a::after { border-radius: 20px; }
+.kartu-kreator { border: 1px solid var(--garis); border-radius: 20px; }
+.kartu-kreator:hover { border-color: #35d071; }
+.panel, .profil-info { border: 1px solid var(--garis); border-radius: 20px; }
+
+.hero-panggung { position: relative; margin-top: -78px; padding-top: 78px; background: radial-gradient(60% 74% at 50% 100%, rgb(53 208 113 / .3), transparent 72%), conic-gradient(from 158deg at 50% -8%, transparent 0 4deg, rgb(95 224 142 / .15) 14deg 30deg, transparent 40deg); }
+.bilah { position: relative; z-index: 2; }
+.hero-panggung .hero-teks { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: clamp(20px, 3.2vw, 44px); }
+.hero-panggung h1 { max-width: 15ch; font-size: clamp(2.7rem, 6.6vw, 5.5rem); }
+.hero-panggung .sub { max-width: 44ch; text-wrap: balance; }
+.hero-panggung .hero-karya { display: flex; justify-content: center; align-items: flex-end; margin: clamp(34px, 4.4vw, 58px) auto 0; max-width: 1180px; }
+.hero-panggung .hero-karya a { flex: 0 0 24%; margin-inline: -1.6%; position: relative; text-decoration: none; }
+.hero-panggung .hero-karya img { border-radius: 14px 14px 0 0; box-shadow: 0 -10px 50px rgb(0 0 0 / .5); transition: transform .4s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom; }
+.hero-panggung .hero-karya a:nth-child(3) { flex-basis: 31%; z-index: 3; }
+.hero-panggung .hero-karya a:nth-child(2), .hero-panggung .hero-karya a:nth-child(4) { z-index: 2; }
+.hero-panggung .hero-karya a:nth-child(1) img, .hero-panggung .hero-karya a:nth-child(5) img { filter: brightness(.66); }
+.hero-panggung .hero-karya a:nth-child(2) img, .hero-panggung .hero-karya a:nth-child(4) img { filter: brightness(.84); }
+.hero-panggung .hero-karya a:hover, .hero-panggung .hero-karya a:focus-visible { z-index: 4; }
+.hero-panggung .hero-karya a:hover img { transform: translateY(-10px); filter: none; }
+.hero-panggung .hero-karya span { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 5px 13px; border-radius: 99px; background: rgb(7 17 12 / .88); font-size: .85rem; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.hero-panggung .hero-karya a:hover span, .hero-panggung .hero-karya a:focus-visible span { opacity: 1; }
+.hero-panggung + .bungkus { border-top: 1px solid var(--garis); }
+
+@media (max-width: 720px) {
+  .kartu:hover { transform: none; }
+  .hero-panggung .hero-karya { width: 150%; margin-inline: -25%; }
+}

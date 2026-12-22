@@ -1,0 +1,51 @@
+/* Versi 3: papan kunyit. Hero kuning penuh, huruf tinta, karya menyelip di dalam judul. */
+@font-face { font-family: Brygada; src: url(font/brygada-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Brygada; font-style: italic; src: url(font/brygada-italic.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Hanken; src: url(font/hanken.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --judul: Brygada; --isi: Hanken; --tebal-judul: 600;
+  --latar: #f7f8fb; --permukaan: #e7ebf4; --kolom: #fff;
+  --teks: #101d3f; --redup: #4a5470; --garis: #d3d9e6; --garis-kuat: #a3adc4;
+  --aksen-teks: #2446a8; --utama: #101d3f; --utama-kuat: #2446a8; --utama-teks: #fff; --fokus: #2446a8;
+  --kapsul-aktif: #f5b82e; --kapsul-aktif-teks: #101d3f; --kapsul-sorot: #fdeec6;
+  --lencana: #f5b82e; --lencana-teks: #101d3f; --tanda: #f5b82e;
+  --putar: #f5b82e; --putar-teks: #101d3f;
+  --kaki: #101d3f; --kaki-teks: #f3f5fb; --kaki-aksen: #f5b82e; --kaki-aksen-teks: #101d3f;
+  --sudut: 4px; --sudut-tombol: 8px; --sudut-avatar: 4px; --bayang: 0 20px 34px -16px rgb(16 29 63 / .42);
+}
+.kapsul a[aria-current] { border-color: #101d3f; }
+.kartu { background: #fff; box-shadow: 0 0 0 1px var(--garis); border-radius: 4px; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.kartu:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--garis), var(--bayang); }
+.kartu:hover .kartu-gambar { transform: none; box-shadow: none; }
+.kartu-gambar { border-radius: 4px 4px 0 0; }
+.kartu-isi { padding: 18px 20px 18px; }
+.kartu h3 { font-size: 1.6rem; }
+.kartu-kreator { background: #fff; box-shadow: 0 0 0 1px var(--garis); }
+.kartu-kreator:nth-child(4n+1) img, .kartu-kreator:nth-child(4n+3) img { rotate: -3deg; }
+.kartu-kreator:nth-child(even) img { rotate: 3deg; }
+
+body[data-halaman=utama] .bilah { background: #f5b82e; }
+body[data-halaman=utama] .bilah .tombol-garis { border-color: #101d3f; }
+.hero-sisipan { position: relative; background: linear-gradient(#f5b82e calc(100% - 96px), var(--latar) 0); }
+.hero-sisipan .hero-teks { padding-top: clamp(20px, 3vw, 44px); }
+.hero-sisipan h1 { font-size: clamp(2.75rem, 7.4vw, 6.6rem); line-height: 1.06; font-weight: 600; }
+.hero-sisipan .label, .hero-sisipan em { color: #101d3f; }
+.hero-sisipan em { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .1em; }
+.hero-sisipan .sub { color: #2c2a24; }
+.hero-sisipan .cari { border-color: #101d3f; }
+.sisip { display: inline-flex; vertical-align: -.08em; height: .78em; min-width: 1.2em; }
+.sisip img { height: 100%; width: auto; border-radius: .14em; box-shadow: 0 0 0 .035em #101d3f; }
+.sisip[data-sisip="0"] img { rotate: -3deg; }
+.sisip[data-sisip="1"] img { border-radius: 50%; }
+.sisip[data-sisip="1"] img + img { margin-left: -.24em; }
+.hero-sisipan .hero-karya { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: clamp(30px, 4vw, 52px); }
+.hero-sisipan .hero-karya img { border-radius: 4px; box-shadow: 0 12px 24px -12px rgb(16 29 63 / .5); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.hero-sisipan .hero-karya a:hover img { transform: translateY(-8px) rotate(-1deg); }
+.hero-sisipan + .bungkus { padding-top: 10px; }
+
+@media (max-width: 720px) {
+  .hero-sisipan { background: linear-gradient(#f5b82e calc(100% - 54px), var(--latar) 0); }
+  .hero-sisipan .hero-karya { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hero-sisipan .hero-karya a:nth-child(n+4) { display: none; }
+}

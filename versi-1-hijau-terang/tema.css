@@ -1,0 +1,43 @@
+/* Versi 1: etalase kaca. Terang, hijau Monetin, karya berdiri di rak. */
+@font-face { font-family: Newsreader; src: url(font/newsreader-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Newsreader; font-style: italic; src: url(font/newsreader-italic.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Jakarta; src: url(font/jakarta.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --judul: Newsreader; --isi: Jakarta; --tebal-judul: 500;
+  --latar: #f3f7f1; --permukaan: #e4eee1; --kolom: #fff;
+  --teks: #0c2417; --redup: #46594d; --garis: #cddbcb; --garis-kuat: #9fb5a2;
+  --aksen-teks: #0b7038; --utama: #0b7038; --utama-kuat: #085528; --utama-teks: #fff; --fokus: #12a150;
+  --kapsul-aktif: #0c2417; --kapsul-aktif-teks: #fff; --kapsul-sorot: #dfeadc;
+  --lencana: #b9f27c; --lencana-teks: #0c2417; --tanda: #12a150;
+  --putar: #fff; --putar-teks: #0c2417;
+  --kaki: #0a3320; --kaki-teks: #eef7ea; --kaki-aksen: #b9f27c; --kaki-aksen-teks: #0a3320;
+  --sudut: 16px; --bayang: 0 22px 38px -18px rgb(12 50 28 / .42);
+}
+.hero-rak .bungkus { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(16px, 2.4vw, 34px) clamp(26px, 3vw, 44px); }
+.hero-rak h1 { font-size: clamp(2.7rem, 5.6vw, 4.9rem); }
+
+/* Lemari etalase: dua rak, empat karya */
+.hero-rak { overflow: visible; }
+.merek i { position: relative; top: .1em; }
+.hero-rak .hero-karya { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: clamp(20px, 2.6vw, 38px) clamp(12px, 1.4vw, 20px) 14px; border-radius: 26px 26px 10px 10px; background: radial-gradient(90% 60% at 50% 0, #23724a, transparent), #0a3320; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 26px 40px -26px rgb(10 51 32 / .6); }
+.hero-rak .hero-karya a { position: relative; display: flex; flex-direction: column; padding: 0 clamp(6px, .9vw, 14px); color: #0a3320; text-decoration: none; }
+.hero-rak .hero-karya img { border-radius: 8px 8px 2px 2px; box-shadow: 0 -2px 30px rgb(185 242 124 / .16); transition: transform .35s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom; }
+.hero-rak .hero-karya a:hover img { transform: translateY(-8px); }
+.hero-rak .hero-karya span { position: relative; z-index: 1; align-self: center; max-width: 100%; margin: 7px 0 clamp(20px, 2.6vw, 36px); padding: 3px 12px; border-radius: 4px; background: #eef7ea; font-size: .84rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-rak .hero-karya a:nth-child(n+3) span { margin-bottom: 8px; }
+.hero-rak .hero-karya a::after { content: ''; position: absolute; z-index: 0; left: 0; right: 0; height: 38px; bottom: clamp(18px, 2.4vw, 34px); background: linear-gradient(#5fae7d, #2b6c49 22%, #1c5237); }
+.hero-rak .hero-karya a:nth-child(n+3)::after { bottom: 5px; }
+.hero-rak .hero-karya a:nth-child(odd)::after { left: calc(clamp(12px, 1.4vw, 20px) * -1); }
+.hero-rak .hero-karya a:nth-child(even)::after { right: calc(clamp(12px, 1.4vw, 20px) * -1); }
+.hero-rak .hero-karya img { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .hero-rak .bungkus { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .hero-rak .hero-karya span { font-size: .78rem; padding-inline: 8px; }
+}
+@media (max-width: 350px) {
+  .hero-rak .hero-karya span { font-size: .68rem; padding-inline: 4px; }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil kreator | Monetin Showcase</title>
+<meta name="description" content="Profil kreator Monetin dan karyanya.">
+<meta name="theme-color" content="#07110c">
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="font/bodoni-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/albert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/showcase.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="dasar.css">
+<link rel="stylesheet" href="tema.css">
+<script type="module" src="aplikasi.js"></script>
+</head>
+<body data-halaman="kreator">
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="bilah"><div class="bungkus">
+  <a class="merek" href="index.html" aria-label="Monetin Showcase, halaman utama"><span class="merek-tanda" aria-hidden="true"></span>Monetin <i>Showcase</i></a>
+  <form class="cari cari-kecil" action="index.html" role="search">
+  <label class="sr" for="cari-bilah">Cari karya, kreator, atau kata kunci</label>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  <input id="cari-bilah" name="q" type="search" placeholder="Cari karya, kreator, atau kata kunci" autocomplete="off" enterkeyhint="search">
+  <button type="submit">Cari</button>
+</form>
+  <a class="tombol tombol-garis" href="pajang.html">Pajang karya</a>
+</div></header>
+<main id="isi" class="bungkus" data-isi></main>
+<footer class="kaki"><div class="bungkus">
+  <div class="ajakan">
+    <h2>Pajang karyamu <em>di sini</em></h2>
+    <p>Punya template, jasa, kelas, atau alat yang sudah bisa dipakai? Kirim untuk dikurasi, lalu tampil di sebelah karya member lain.</p>
+    <a class="tombol tombol-utama" href="pajang.html">Kirim karya</a>
+  </div>
+  <div class="kaki-bawah">
+    <nav aria-label="Tautan kaki"><a href="index.html">Halaman utama</a><a href="pajang.html">Cara memajang karya</a><a href="kebijakan.html#privasi">Kebijakan privasi</a><a href="kebijakan.html#ketentuan">Ketentuan</a></nav>
+    <p>Karya dan kreator di halaman ini adalah data contoh.</p>
+  </div>
+</div></footer>
+</body></html>

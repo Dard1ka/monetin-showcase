@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monetin Showcase: karya siap pakai dari kreator Monetin</title>
+<meta name="description" content="Jelajahi produk digital, jasa, template, kelas, dan AI tools buatan member Monetin.">
+<meta name="theme-color" content="#f5b82e">
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="font/brygada-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/brygada-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/showcase.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="dasar.css">
+<link rel="stylesheet" href="tema.css">
+<script type="module" src="aplikasi.js"></script>
+</head>
+<body data-halaman="utama">
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="bilah"><div class="bungkus">
+  <a class="merek" href="index.html" aria-label="Monetin Showcase, halaman utama"><span class="merek-tanda" aria-hidden="true"></span>Monetin <i>Showcase</i></a>
+  
+  <a class="tombol tombol-garis" href="pajang.html">Pajang karya</a>
+</div></header>
+<main id="isi">
+<section class="hero hero-sisipan"><div class="bungkus">
+  <div class="hero-teks">
+    <p class="label">MONETIN SHOWCASE</p>
+    <h1>Karya <span class="sisip" data-sisip="0"></span> yang <em>beres</em>, dari kreator <span class="sisip" data-sisip="1"></span> Monetin</h1>
+    <p class="sub">Cari template, jasa, kelas, produk digital, atau AI tools, lalu hubungi langsung pembuatnya.</p>
+    <form class="cari cari-besar" action="index.html" role="search">
+  <label class="sr" for="cari-utama">Cari karya, kreator, atau kata kunci</label>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  <input id="cari-utama" name="q" type="search" placeholder="Cari karya, kreator, atau kata kunci" autocomplete="off" enterkeyhint="search">
+  <button type="submit">Cari</button>
+</form>
+  </div>
+  <div class="hero-karya" data-hero="sisipan"></div>
+</div></section>
+<div class="bungkus">
+<nav class="kapsul-bungkus" aria-label="Kategori karya"><ul class="kapsul" data-kapsul></ul></nav>
+<div data-hasil hidden aria-live="polite"></div>
+<div data-beranda>
+  <section class="bagian" aria-labelledby="j-unggulan"><h2 id="j-unggulan">Karya Unggulan</h2><div class="grid" data-daftar="unggulan"></div></section>
+  <section class="bagian" aria-labelledby="j-baru"><h2 id="j-baru">Baru Dirilis</h2><div class="grid" data-daftar="baru"></div></section>
+  <section class="bagian" aria-labelledby="j-video"><h2 id="j-video">Video Demo</h2><div class="grid" data-daftar="video"></div></section>
+  <section class="bagian" aria-labelledby="j-kreator"><h2 id="j-kreator">Kenalan dengan Kreator</h2><div class="grid grid-kreator" data-daftar="kreator"></div></section>
+</div>
+</div>
+</main>
+<footer class="kaki"><div class="bungkus">
+  <div class="ajakan">
+    <h2>Pajang karyamu <em>di sini</em></h2>
+    <p>Punya template, jasa, kelas, atau alat yang sudah bisa dipakai? Kirim untuk dikurasi, lalu tampil di sebelah karya member lain.</p>
+    <a class="tombol tombol-utama" href="pajang.html">Kirim karya</a>
+  </div>
+  <div class="kaki-bawah">
+    <nav aria-label="Tautan kaki"><a href="index.html">Halaman utama</a><a href="pajang.html">Cara memajang karya</a><a href="kebijakan.html#privasi">Kebijakan privasi</a><a href="kebijakan.html#ketentuan">Ketentuan</a></nav>
+    <p>Karya dan kreator di halaman ini adalah data contoh.</p>
+  </div>
+</div></footer>
+</body></html>
